@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151d">
+    <title>Agent Crawler — AI agent discovery</title>
+    <link rel="stylesheet" href="/assets.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Agent Crawler home"><span class="brand-mark">A</span> Agent Crawler</a>
+        <span class="source-note">Evidence-backed discovery · Public GitHub projects</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">DISCOVER · VERIFY · COMPARE</p>
+        <h1>Find the right agent<br><span>for the work ahead.</span></h1>
+        <p class="lede">Search public AI-agent projects and compare them with a transparent rubric. Every signal links back to its source.</p>
+      </section>
+
+      <section class="search-panel" aria-labelledby="search-title">
+        <h2 id="search-title">What are you looking for?</h2>
+        <form id="search-form">
+          <label class="sr-only" for="query">Describe the agent you need</label>
+          <textarea id="query" name="query" rows="2" minlength="3" maxlength="500" required placeholder="e.g. Python agents for browser automation with human approval"></textarea>
+          <div class="filters">
+            <label>Language <input name="language" placeholder="Any language" maxlength="40"></label>
+            <label>License <input name="license" placeholder="Any license (e.g. MIT)" maxlength="40"></label>
+            <label>Results
+              <select name="max_results">
+                <option value="5">5 projects</option>
+                <option value="8" selected>8 projects</option>
+                <option value="10">10 projects</option>
+              </select>
+            </label>
+          </div>
+          <details class="weights">
+            <summary>Adjust rubric weights</summary>
+            <div class="weight-grid">
+              <label>Capability % <input name="capability" type="number" min="0" max="100" value="35"></label>
+              <label>Maturity % <input name="maturity" type="number" min="0" max="100" value="25"></label>
+              <label>Developer experience % <input name="developer_experience" type="number" min="0" max="100" value="20"></label>
+              <label>Cost & licensing % <input name="cost_and_licensing" type="number" min="0" max="100" value="20"></label>
+            </div>
+            <p class="hint">Weights are normalized automatically. At least one must be greater than zero.</p>
+          </details>
+          <div class="submit-row">
+            <label class="check"><input name="include_archived" type="checkbox"> Include archived projects</label>
+            <button id="submit-button" type="submit"><span>Search agents</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <details class="history-panel">
+        <summary>Recent reports</summary>
+        <div id="history-list" class="history-list">Loading saved reports…</div>
+      </details>
+      <section id="results" class="results" aria-live="polite"></section>
+      <footer><span>Agent Crawler</span><span>Heuristics are decision support, not a quality guarantee.</span></footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
