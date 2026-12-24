@@ -12,10 +12,10 @@ source .venv/bin/activate
 python -m pip install -e ".[dev]"
 cp .env.example .env
 # Optional: add a public-repository-read GitHub token to .env and export it as GITHUB_TOKEN.
-uvicorn app.main:app --reload
+python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8080
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The API documentation is at `/docs`; use `POST /api/research` for JSON reports. Reports are persisted locally in `data/agent_crawler.sqlite3` (override with `AGENT_CRAWLER_DB`); `GET /api/reports` lists recent runs, and `GET /api/reports/{run_id}` retrieves a saved report. `/health` is a liveness endpoint and `/api/rubric` describes the default rubric.
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The API documentation is at `/docs`; use `POST /api/research` for JSON reports. Reports are persisted locally in `data/agent_crawler.sqlite3` (override with `AGENT_CRAWLER_DB`); `GET /api/reports` lists recent runs, and `GET /api/reports/{run_id}` retrieves a saved report. `/health` is a liveness endpoint and `/api/rubric` describes the default rubric.
 
 GitHub permits 60 unauthenticated API requests per hour and 5,000 with a token. Each run uses up to two repository searches and at most one README and one recent-issues request per candidate (up to 22 API requests for 10 candidates). Transient network errors and server errors are retried twice with bounded backoff; rate limits and other provider failures are returned explicitly. The application sends requests only to `api.github.com`.
 
